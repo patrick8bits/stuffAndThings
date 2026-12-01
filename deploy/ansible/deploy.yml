@@ -1,0 +1,203 @@
+
+---
+- name: Deploy Stuff and Things
+  hosts: portfolio
+  become: true
+
+  vars:
+    app_dir: /opt/stuff-and-things
+    project_root: "{{ playbook_dir }}/../.."
+    image_name: stuff-and-things:prod
+    container_name: stuff-and-things
+
+  tasks:
+    # ---------------------------------------
+    # Install system packages
+    # ---------------------------------------
+
+    - name: Install Docker and NGINX
+      ansible.builtin.apt:
+        name:
+          - docker.io
+          - nginx
+        state: present
+        update_cache: true
+
+    - name: Enable and start services
+      ansible.builtin.service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop:
+        - docker
+        - nginx
+
+    # ---------------------------------------
+    # Upload application source
+    # ---------------------------------------
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Copy Go module and Dockerfile
+      ansible.builtin.copy:
+        src: "{{ project_root }}/{{ item }}"
+        dest: "{{ app_dir }}/{{ item }}"
+        mode: "0644"
+      loop:
+        - go.mod
+        - Dockerfile
+
+    - name: Check for local go.sum
+      ansible.builtin.stat:
+        path: "{{ project_root }}/go.sum"
+      delegate_to: localhost
+      become: false
+      register: local_go_sum
+
+    - name: Copy go.sum when present
+      ansible.builtin.copy:
+        src: "{{ project_root }}/go.sum"
+        dest: "{{ app_dir }}/go.sum"
+        mode: "0644"
+      when: local_go_sum.stat.exists
+
+    - name: Copy source code and website
+      ansible.builtin.copy:
+        src: "{{ project_root }}/{{ item }}/"
+        dest: "{{ app_dir }}/{{ item }}/"
+        mode: "0644"
+        directory_mode: "0755"
+      loop:
+        - cmd
+        - internal
+        - web
+
+    # ---------------------------------------
+    # Build and launch Docker container
+    # ---------------------------------------
+
+    - name: Build Docker image
+      ansible.builtin.command:
+        cmd: docker build -t {{ image_name }} .
+        chdir: "{{ app_dir }}"
+      changed_when: true
+
+    - name: Check for existing container
+      ansible.builtin.command:
+        cmd: docker container inspect {{ container_name }}
+      register: existing_container
+      changed_when: false
+      failed_when: false
+
+    - name: Remove previous container if present
+      ansible.builtin.command:
+        cmd: docker rm -f {{ container_name }}
+      when: existing_container.rc == 0
+
+    - name: Launch application container
+      ansible.builtin.command:
+        argv:
+          - docker
+          - run
+          - -d
+          - --name
+          - "{{ container_name }}"
+          - --restart
+          - unless-stopped
+          - --publish
+          - "127.0.0.1:8080:8080"
+          - "{{ image_name }}"
+      changed_when: true
+
+    # ---------------------------------------
+    # Configure NGINX reverse proxy
+    # ---------------------------------------
+
+    - name: Check for existing HTTPS certificate
+      ansible.builtin.stat:
+        path: /etc/letsencrypt/live/lightlabs.online/fullchain.pem
+      register: https_certificate
+
+
+    - name: Create NGINX configuration
+      ansible.builtin.copy:
+        dest: /etc/nginx/sites-available/stuff-and-things
+        mode: "0644"
+        content: |
+          limit_req_zone $binary_remote_addr
+              zone=portfolio:10m rate=10r/s;
+
+          server {
+              listen 80 default_server;
+              listen [::]:80 default_server;
+
+              server_name _;
+
+              location / {
+                  limit_req zone=portfolio
+                      burst=20 nodelay;
+
+                  proxy_pass http://127.0.0.1:8080;
+                  proxy_http_version 1.1;
+
+                  proxy_set_header Host $host;
+                  proxy_set_header X-Real-IP $remote_addr;
+                  proxy_set_header X-Forwarded-For
+                      $proxy_add_x_forwarded_for;
+                  proxy_set_header X-Forwarded-Proto
+                      $scheme;
+
+                  proxy_connect_timeout 5s;
+                  proxy_read_timeout 30s;
+              }
+          }
+      notify: Reload NGINX
+      when: not https_certificate.stat.exists
+
+    - name: Disable default NGINX website
+      ansible.builtin.file:
+        path: /etc/nginx/sites-enabled/default
+        state: absent
+      notify: Reload NGINX
+
+    - name: Enable Stuff and Things website
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/stuff-and-things
+        dest: /etc/nginx/sites-enabled/stuff-and-things
+        state: link
+      notify: Reload NGINX
+
+    - name: Validate NGINX configuration
+      ansible.builtin.command:
+        cmd: nginx -t
+      changed_when: false
+
+    - name: Apply NGINX configuration
+      ansible.builtin.meta: flush_handlers
+
+    # ---------------------------------------
+    # Verify deployment
+    # ---------------------------------------
+
+    - name: Verify website responds through NGINX
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        status_code: 200
+      register: website_check
+      retries: 5
+      delay: 2
+      until: website_check.status == 200
+
+    - name: Deployment success message
+      ansible.builtin.debug:
+        msg: "Stuff and Things deployed successfully!"
+
+  handlers:
+    - name: Reload NGINX
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

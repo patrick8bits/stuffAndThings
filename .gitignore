@@ -21,4 +21,6 @@ coverage.html
 
 # Build directories
 bin/
-dist/
+dist/deploy/ansible/inventory.ini
+
+/deploy/ansible/inventory.ini

@@ -1,0 +1,55 @@
+
+---
+- name: Apply VPS security baseline
+  hosts: portfolio
+  become: true
+
+  tasks:
+    - name: Install firewall and automatic update utilities
+      ansible.builtin.apt:
+        name:
+          - ufw
+          - unattended-upgrades
+        state: present
+        update_cache: true
+
+    # Allow SSH BEFORE enabling the firewall.
+    - name: Allow SSH
+      community.general.ufw:
+        rule: allow
+        port: "22"
+        proto: tcp
+
+    - name: Allow HTTP for redirects and certificate renewal
+      community.general.ufw:
+        rule: allow
+        port: "80"
+        proto: tcp
+
+    - name: Allow HTTPS
+      community.general.ufw:
+        rule: allow
+        port: "443"
+        proto: tcp
+
+    - name: Deny other incoming connections
+      community.general.ufw:
+        direction: incoming
+        policy: deny
+
+    - name: Allow outgoing connections
+      community.general.ufw:
+        direction: outgoing
+        policy: allow
+
+    - name: Enable firewall
+      community.general.ufw:
+        state: enabled
+
+    - name: Enable automatic security updates
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        mode: "0644"
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
+          APT::Periodic::Unattended-Upgrade "1";
