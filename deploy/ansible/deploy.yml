@@ -185,7 +185,7 @@
 
     - name: Verify website responds through NGINX
       ansible.builtin.uri:
-        url: http://127.0.0.1/
+        url: https://lightlabs.online/
         status_code: 200
       register: website_check
       retries: 5
