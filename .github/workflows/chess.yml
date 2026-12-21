@@ -1,0 +1,38 @@
+name: Python Chess CI
+
+on:
+  push:
+    paths:
+      - 'chess_service/**'
+      - 'web/chess.html'
+      - 'web/css/chess.css'
+      - 'web/js/chess.js'
+      - '.github/workflows/chess.yml'
+  pull_request:
+    paths:
+      - 'chess_service/**'
+      - '.github/workflows/chess.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install chess rules library
+        run: python -m pip install -r chess_service/requirements.txt
+      - name: Compile Python source
+        run: python -m compileall -q chess_service
+      - name: Run chess engine and API tests
+        working-directory: chess_service
+        run: python -m unittest discover -s tests -v
+      - name: Build Python chess container
+        run: docker build -t lightlabs-chess:ci ./chess_service

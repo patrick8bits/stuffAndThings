@@ -8,6 +8,7 @@
   <title>Light Labs | Engineering Projects &amp; Experiments</title>
   <link rel="stylesheet" href="/css/lightlabs.css?v=1">
   <link rel="stylesheet" href="/css/lightlabs-chess-addon.css?v=2">
+  <link rel="stylesheet" href="/labs/panels.css?v=2">
 </head>
 <body class="ll-page">
   <div class="ll-glow" aria-hidden="true"></div>
@@ -93,6 +94,43 @@
             <div class="ll-code-line"><b>const</b> url = normalizeUrl(input);</div>
             <div class="ll-code-line"><b>const</b> qr = createMatrix(url, options);</div>
             <div class="ll-code-line">drawCanvas(canvas, qr, options);</div>
+          </div>
+          <div class="ll-art-orb"></div>
+        </div>
+      </a>
+      <a class="ll-feature" style="margin-top:22px" href="/balancer.html">
+        <div class="ll-feature-copy">
+          <span class="ll-feature-tag"><span class="ll-tag-dot" aria-hidden="true"></span> INFRASTRUCTURE</span>
+          <h3>Load Balancer <span>Simulator</span></h3>
+          <p>Route requests across a server pool. Compare five algorithms and watch traffic shift when a server goes offline.</p>
+          <div class="ll-chips"><span>JavaScript</span><span>Traffic routing</span><span>Failover</span></div>
+          <span class="ll-cta">Run the simulator ↗</span>
+        </div>
+        <div class="ll-feature-art" aria-hidden="true">
+          <div class="ll-code-card">
+            <div class="ll-code-dots"><i></i><i></i><i></i></div>
+            <div class="ll-code-line">clients → balancer</div>
+            <div class="ll-code-line">web-01   50%</div>
+            <div class="ll-code-line">web-02   50%</div>
+          </div>
+          <div class="ll-art-orb"></div>
+        </div>
+      </a>
+      <a class="ll-feature" style="margin-top:22px" href="/inventory.html">
+        <div class="ll-feature-copy">
+          <span class="ll-feature-tag"><span class="ll-tag-dot" aria-hidden="true"></span> INFRASTRUCTURE</span>
+          <h3>Ansible Inventory <span>Generator</span></h3>
+          <p>Organize hosts by role and data center. Preview YAML and download a ready-to-review inventory tree.</p>
+          <div class="ll-chips"><span>JavaScript</span><span>Ansible</span><span>YAML</span></div>
+          <span class="ll-cta">Build an inventory ↗</span>
+        </div>
+        <div class="ll-feature-art" aria-hidden="true">
+          <div class="ll-code-card">
+            <div class="ll-code-dots"><i></i><i></i><i></i></div>
+            <div class="ll-code-line">inventory/production/</div>
+            <div class="ll-code-line">  hosts.yml</div>
+            <div class="ll-code-line">  group_vars/</div>
+            <div class="ll-code-line">  host_vars/</div>
           </div>
           <div class="ll-art-orb"></div>
         </div>

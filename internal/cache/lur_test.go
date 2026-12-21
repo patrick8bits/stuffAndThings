@@ -1,7 +1,12 @@
 package cache
 
+// FILE GUIDE: LRU unit tests verify eviction order, capacity validation, and updates.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import "testing"
 
+// TestLRUEviction walks through A, B, access A, insert C.
+// Because B is now least recently used, C must evict B (not A).
 func TestLRUEviction(t *testing.T) {
 	c, err := New(2)
 
@@ -20,6 +25,7 @@ func TestLRUEviction(t *testing.T) {
 	}
 
 	// Inserting C should evict B, not A.
+	// The cache is at capacity 2, so a third DISTINCT key causes eviction.
 	c.Put("C", "Object C")
 
 	if _, found := c.Get("B"); found {
@@ -34,6 +40,7 @@ func TestLRUEviction(t *testing.T) {
 		t.Error("Expected C to remain cached")
 	}
 
+	// Verify both the stored objects and the accounting statistics.
 	stats := c.Snapshot()
 
 	if stats.Evictions != 1 {
@@ -53,6 +60,7 @@ func TestLRUEviction(t *testing.T) {
 	t.Logf("Cache statistics: %+v", stats)
 }
 
+// TestInvalidCapacity documents the constructor's error contract.
 func TestInvalidCapacity(t *testing.T) {
 	_, err := New(0)
 
@@ -61,6 +69,8 @@ func TestInvalidCapacity(t *testing.T) {
 	}
 }
 
+// TestUpdateExistingObject verifies a Put overwrite changes the value
+// without creating a duplicate node or increasing cache Size.
 func TestUpdateExistingObject(t *testing.T) {
 	c, err := New(2)
 

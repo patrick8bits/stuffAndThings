@@ -1,3 +1,8 @@
+// Package main: Checks the actual eviction-order contract over successive cache accesses,
+// including MRU promotion, eviction, reset, and method validation.
+//
+// Interview map: look for comments identifying the HTTP contract, Go language
+// features, concurrency decisions, error handling, and test assertions.
 package main
 
 import (
@@ -11,6 +16,8 @@ import (
 	"github.com/patrick8bits/stuffAndThings/internal/cache"
 )
 
+// TestCacheOrderHandler verifies recency ordering through public handler
+// responses while using the real service to drive state changes.
 func TestCacheOrderHandler(t *testing.T) {
 	service, err := cache.NewDemoService(3)
 	if err != nil {
@@ -19,6 +26,8 @@ func TestCacheOrderHandler(t *testing.T) {
 
 	handler := newCacheOrderHandler(service)
 
+	// Small helper performs GET, checks status, and decodes the order array.
+	// It reduces boilerplate for repeated assertions after cache mutations.
 	getOrder := func() []string {
 		t.Helper()
 
@@ -52,6 +61,8 @@ func TestCacheOrderHandler(t *testing.T) {
 		t.Fatal("Expected empty initial cache")
 	}
 
+	// No cancellation is needed for this deterministic ordering test; the
+	// simulated origin still introduces its configured delay.
 	ctx := context.Background()
 
 	// Populate cache: A is oldest, C is newest.
@@ -74,6 +85,8 @@ func TestCacheOrderHandler(t *testing.T) {
 		"/video/a",
 	}
 
+	// reflect.DeepEqual compares every slice element in order, not merely the
+	// set of keys. That matters because LRU semantics are all about ordering.
 	if actual := getOrder(); !reflect.DeepEqual(actual, expected) {
 		t.Errorf("Expected %v, got %v", expected, actual)
 	}

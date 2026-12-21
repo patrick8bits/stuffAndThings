@@ -1,0 +1,7 @@
+/* Styles for the second featured homepage tile. */
+.ll-feature-chess {margin-top:22px;background:linear-gradient(120deg,#1b233f 0%,#172039 50%,#112a37 100%);border-color:rgba(161,153,236,.33)}
+.ll-feature-chess .ll-feature-tag {color:#d1b7ff;border-color:rgba(209,183,255,.28)}
+.ll-feature-chess .ll-tag-dot {background:#c4a8ff}
+.ll-feature-chess h3 span {color:#c4a8ff}
+.ll-chess-art {isolation:isolate}
+.ll-chess-piece {z-index:2;font:clamp(130px,17vw,240px)/1 "Segoe UI Symbol","DejaVu Sans",serif;color:#d6bcff;filter:drop-shadow(0 30px 25px rgba(0,0,0,.35));transform:rotate(-12deg)}

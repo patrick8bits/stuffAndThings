@@ -1,5 +1,8 @@
 package health
 
+// FILE GUIDE: Distinguish client timeouts, context deadlines, and explicit cancellation.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import (
 	"context"
 	"net/http"
@@ -8,10 +11,14 @@ import (
 	"time"
 )
 
+// TestCheckTimeout runs a deliberately slow httptest server and verifies
+// that Check classifies three distinct failure paths correctly.
 func TestCheckTimeout(t *testing.T) {
 	server := httptest.NewServer(
 		http.HandlerFunc(
 			func(w http.ResponseWriter, r *http.Request) {
+				// The server respects request cancellation instead of always sleeping 2s;
+				// this keeps the test fast and prevents unnecessary background work.
 				select {
 				case <-r.Context().Done():
 					return
@@ -30,6 +37,7 @@ func TestCheckTimeout(t *testing.T) {
 		URL:  server.URL,
 	}
 
+	// http.Client.Timeout is a client-wide cap across its request execution.
 	t.Run("Client timeout", func(t *testing.T) {
 		client := &http.Client{
 			Timeout: 100 * time.Millisecond,
@@ -50,6 +58,8 @@ func TestCheckTimeout(t *testing.T) {
 			result.Status, result.LatencyMS)
 	})
 
+	// context.WithTimeout creates a deadline for this specific operation.
+	// Always call cancel (usually defer) to release context resources.
 	t.Run("Context deadline", func(t *testing.T) {
 		client := &http.Client{
 			Timeout: 5 * time.Second,
@@ -70,6 +80,8 @@ func TestCheckTimeout(t *testing.T) {
 		}
 	})
 
+	// context.WithCancel lets a caller cancel deliberately, without a timer.
+	// The expected status is 'cancelled', not 'timeout'.
 	t.Run("Cancelled context", func(t *testing.T) {
 		client := &http.Client{
 			Timeout: 5 * time.Second,

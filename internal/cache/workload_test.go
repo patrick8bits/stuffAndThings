@@ -1,5 +1,8 @@
 package cache
 
+// FILE GUIDE: Workload tests pin expected hit rates and cancellation behavior.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import (
 	"context"
 	"errors"
@@ -7,6 +10,8 @@ import (
 	"testing"
 )
 
+// TestDemoWorkload fixes the expected behavior of a 12-request sequence
+// for capacity 3, so changes to LRU policy are detected quickly.
 func TestDemoWorkload(t *testing.T) {
 	report, err := RunDemoWorkload(
 		context.Background(),
@@ -42,8 +47,10 @@ func TestDemoWorkload(t *testing.T) {
 			report.Stats.Size)
 	}
 
+	// Use floating-point division so we can compare a fractional percentage.
 	expectedRate := 7.0 / 12.0 * 100
 
+	// Use an epsilon for float comparisons rather than requiring exact bits.
 	if math.Abs(report.HitRatePct-expectedRate) > 0.001 {
 		t.Errorf("Unexpected hit rate: %.2f%%",
 			report.HitRatePct)
@@ -55,6 +62,7 @@ func TestDemoWorkload(t *testing.T) {
 	}
 
 	// A should have been evicted by request D.
+	// A was evicted when D entered; the later A request must miss.
 	if report.Requests[10].Source != "origin" {
 		t.Error("Expected A to be fetched again after eviction")
 	}
@@ -72,6 +80,8 @@ func TestDemoWorkload(t *testing.T) {
 	t.Logf("Total execution: %d ms", report.TotalMS)
 }
 
+// TestDemoWorkloadErrors verifies invalid capacity and propagated
+// context cancellation rather than silently returning incomplete results.
 func TestDemoWorkloadErrors(t *testing.T) {
 	_, err := RunDemoWorkload(
 		context.Background(),

@@ -1,10 +1,16 @@
 package sorting
 
+// FILE GUIDE: Trace tests verify operation counters, snapshots, and original-input isolation.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import (
 	"slices"
 	"testing"
 )
 
+// TestTraceBubbleSort checks a tiny input with hand-checkable events.
+// Use this example in an interview to explain why traces include comparisons
+// AND swaps, as well as explicit start/done frames.
 func TestTraceBubbleSort(t *testing.T) {
 	numbers := []int{3, 1, 2}
 
@@ -21,6 +27,7 @@ func TestTraceBubbleSort(t *testing.T) {
 			trace.Swaps)
 	}
 
+	// For [3,1,2]: start + 3 compares + 2 swaps + done = 7 frames.
 	if len(trace.Steps) != 7 {
 		t.Fatalf("Expected 7 steps, got %d",
 			len(trace.Steps))
@@ -37,11 +44,15 @@ func TestTraceBubbleSort(t *testing.T) {
 		t.Errorf("Incorrect final frame: %v", last)
 	}
 
+	// The tracing wrapper must not change the user's original slice.
 	if !slices.Equal(numbers, []int{3, 1, 2}) {
 		t.Error("Original input was modified")
 	}
 }
 
+// TestRemainingTraces verifies operation counts for insertion and quick sort.
+// These expectations also help catch accidental changes to what each callback
+// considers a 'comparison', 'swap', or 'shift'.
 func TestRemainingTraces(t *testing.T) {
 	tests := []struct {
 		name        string
@@ -54,6 +65,7 @@ func TestRemainingTraces(t *testing.T) {
 		{"QuickSort", TraceQuickSort, 2, 2, 0},
 	}
 
+	// t.Run gives each named algorithm its own isolated test subcase.
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			numbers := []int{3, 1, 2}

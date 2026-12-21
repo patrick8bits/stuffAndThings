@@ -1,0 +1,94 @@
+.source-heading {
+  justify-content: space-between;
+}
+#source-dialog {
+  width: min(94vw, 990px);
+  background: #101c30;
+  color: #edf4ff;
+  border: 1px solid #405676;
+  border-radius: 18px;
+  padding: clamp(12px, 3vw, 24px);
+}
+#source-dialog::backdrop {
+  background: #030915cf;
+  backdrop-filter: blur(5px);
+}
+body:has(#source-dialog[open]) {
+  overflow: hidden;
+}
+.source-tools {
+  margin: 16px 0;
+}
+.source-tools select {
+  width: auto;
+  flex: 1;
+  min-width: 145px;
+  margin: 0;
+}
+#save-source {
+  color: var(--mint);
+  padding: 6px;
+}
+#source-dialog pre {
+  height: 56dvh;
+  max-height: none;
+  white-space: pre;
+  overflow: auto;
+  tab-size: 2;
+  color: #e3ebff;
+  border: 1px solid var(--edge);
+}
+#source-dialog code {
+  white-space: pre;
+  color: inherit;
+}
+#source-info {
+  color: var(--muted);
+  font: 13px monospace;
+}
+#source-dialog .token {
+  color: inherit;
+}
+#source-dialog :is(.comment, .prolog, .doctype) {
+  color: #92aacd;
+}
+#source-dialog :is(.keyword, .atrule, .tag) {
+  color: #c6a6ff;
+}
+#source-dialog :is(.string, .attr-value, .selector) {
+  color: #76ebc1;
+}
+#source-dialog :is(.function, .property, .attr-name) {
+  color: #7bcfff;
+}
+#source-dialog :is(.number, .boolean, .constant, .regex) {
+  color: #ffcf82;
+}
+#pool article b::before {
+  content: "";
+  display: inline-block;
+  margin-right: 8px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--route);
+}
+#pool article.off b::before {
+  background: transparent;
+  outline: 2px solid var(--route);
+}
+#pool article progress {
+  accent-color: var(--route);
+}
+.route-key {
+  margin-bottom: 0;
+}
+@media (max-width: 540px) {
+  .source-tools select {
+    flex-basis: 100%;
+  }
+  #source-dialog pre {
+    height: 46dvh;
+    font-size: 12px;
+  }
+}

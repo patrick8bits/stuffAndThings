@@ -1,3 +1,8 @@
+// Package main: Table-driven tests for workload endpoints and known cache outcomes.
+// A fixed request sequence makes the expected counts deterministic.
+//
+// Interview map: look for comments identifying the HTTP contract, Go language
+// features, concurrency decisions, error handling, and test assertions.
 package main
 
 import (
@@ -9,9 +14,13 @@ import (
 	"github.com/patrick8bits/stuffAndThings/internal/cache"
 )
 
+// TestCacheWorkloadHandler uses a table of positive and negative cases.
+// The fixture contains expected status codes and cache counters.
 func TestCacheWorkloadHandler(t *testing.T) {
 	handler := newCacheWorkloadHandler()
 
+	// Anonymous struct fields define the scenario name, method, URL, and
+	// expected metrics; adding a case does not require another test function.
 	tests := []struct {
 		name          string
 		method        string
@@ -60,6 +69,8 @@ func TestCacheWorkloadHandler(t *testing.T) {
 		},
 	}
 
+	// t.Run creates named subtests; failures identify the capacity or bad-input
+	// case instead of only reporting the parent test name.
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			request := httptest.NewRequest(
@@ -74,6 +85,8 @@ func TestCacheWorkloadHandler(t *testing.T) {
 					tt.expectedHTTP, recorder.Code)
 			}
 
+			// Only successful responses contain a workload report. Error responses
+			// are plain HTTP errors, so decoding them as JSON would be incorrect.
 			if tt.expectedHTTP != http.StatusOK {
 				return
 			}
@@ -85,6 +98,8 @@ func TestCacheWorkloadHandler(t *testing.T) {
 				t.Fatal(err)
 			}
 
+			// The fixed workload deliberately executes 12 requests. This assertion
+			// prevents silent changes to the experiment from altering expected metrics.
 			if len(report.Requests) != 12 {
 				t.Errorf("Expected 12 requests, got %d",
 					len(report.Requests))

@@ -1,5 +1,8 @@
 package health
 
+// FILE GUIDE: Table-driven HTTP health checks exercise multiple HTTP response classes.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import (
 	"context"
 	"net/http"
@@ -8,7 +11,10 @@ import (
 	"time"
 )
 
+// TestCheck tests healthy (200) and unhealthy (503/500) status classification.
+// We inject an HTTP client and local test server for repeatable behavior.
 func TestCheck(t *testing.T) {
+	// Each test case specifies an HTTP status and expected domain status.
 	tests := []struct {
 		name           string
 		httpStatus     int
@@ -38,6 +44,8 @@ func TestCheck(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 
+			// The handler writes each desired HTTP status; defer closes the local
+			// server when this subtest ends to avoid leaking listeners.
 			server := httptest.NewServer(
 				http.HandlerFunc(
 					func(w http.ResponseWriter, r *http.Request) {
@@ -53,6 +61,7 @@ func TestCheck(t *testing.T) {
 				URL:  server.URL,
 			}
 
+			// Call the real Check function against the local HTTP server.
 			result := Check(
 				context.Background(),
 				client,

@@ -1,5 +1,8 @@
 package health
 
+// FILE GUIDE: Confirm sequential reports match the synthetic fleet and preserve ordering.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import (
 	"context"
 	"net/http"
@@ -8,7 +11,10 @@ import (
 	"time"
 )
 
+// TestCheckSequential verifies counts, statuses, and the original input order.
+// This tests functional behavior rather than enforcing wall-clock timing.
 func TestCheckSequential(t *testing.T) {
+	// Use httptest to avoid relying on external CDN hosts or network state.
 	server := httptest.NewServer(
 		http.HandlerFunc(DemoHandler),
 	)
@@ -49,6 +55,7 @@ func TestCheckSequential(t *testing.T) {
 		t.Fatalf("Incorrect number of results")
 	}
 
+	// Sequential results should be in the same order as DemoTargets.
 	for i, result := range report.Results {
 		if result.Name != targets[i].Name {
 			t.Errorf("Unexpected result order at index %d", i)

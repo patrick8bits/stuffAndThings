@@ -1,3 +1,8 @@
+// Package main: Table-driven checks that only approved source components and HTTP methods
+// are accessible through the public source viewer.
+//
+// Interview map: look for comments identifying the HTTP contract, Go language
+// features, concurrency decisions, error handling, and test assertions.
 package main
 
 import (
@@ -7,7 +12,11 @@ import (
 	"testing"
 )
 
+// TestHealthSourceHandler checks the source-viewer allowlist and method
+// validation without starting the whole application.
 func TestHealthSourceHandler(t *testing.T) {
+	// The table includes four recognized components, two invalid selectors,
+	// and an unsupported HTTP method.
 	tests := []struct {
 		name      string
 		method    string
@@ -40,6 +49,8 @@ func TestHealthSourceHandler(t *testing.T) {
 					tt.expected, recorder.Code)
 			}
 
+			// Successful response bodies must contain Go source and have a text/plain
+			// content type. Negative cases only need their expected HTTP status.
 			if tt.expected == http.StatusOK {
 				if !strings.Contains(
 					recorder.Body.String(),

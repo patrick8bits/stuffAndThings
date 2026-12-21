@@ -1,0 +1,165 @@
+---
+# Deploy the independent Python engine beside the existing Go service.
+# This playbook does not replace the Certbot-managed HTTPS configuration.
+# Instead, it inserts one NGINX location into the existing HTTPS server.
+- name: Deploy Light Labs Python chess service
+  hosts: portfolio
+  become: true
+
+  vars:
+    project_root: "{{ playbook_dir }}/../.."
+    chess_dir: /opt/lightlabs-chess
+    chess_image: lightlabs-chess:prod
+    chess_container: lightlabs-chess
+    nginx_site: /etc/nginx/sites-available/stuff-and-things
+
+  tasks:
+    - name: Verify Docker is available from the existing Go deployment
+      ansible.builtin.command: docker info
+      changed_when: false
+
+    - name: Create chess service directory
+      ansible.builtin.file:
+        path: "{{ chess_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Copy chess Python service to the VPS
+      ansible.builtin.copy:
+        src: "{{ project_root }}/chess_service/"
+        dest: "{{ chess_dir }}/"
+        mode: "0644"
+        directory_mode: "0755"
+
+    - name: Build the Python chess container
+      ansible.builtin.command:
+        cmd: docker build -t {{ chess_image }} .
+        chdir: "{{ chess_dir }}"
+      changed_when: true
+
+    - name: Inspect previous Python chess container
+      ansible.builtin.command:
+        argv: [docker, container, inspect, "{{ chess_container }}"]
+      register: previous_chess
+      failed_when: false
+      changed_when: false
+
+    - name: Remove previous Python chess container
+      ansible.builtin.command:
+        argv: [docker, rm, -f, "{{ chess_container }}"]
+      when: previous_chess.rc == 0
+      changed_when: true
+
+    - name: Start constrained chess container on loopback only
+      ansible.builtin.command:
+        argv:
+          - docker
+          - run
+          - -d
+          - --name
+          - "{{ chess_container }}"
+          - --restart
+          - unless-stopped
+          - --publish
+          - 127.0.0.1:8001:8001
+          - --cpus
+          - "0.7"
+          - --memory
+          - 256m
+          - --pids-limit
+          - "64"
+          - --read-only
+          - --tmpfs
+          - /tmp:rw,noexec,nosuid,size=16m
+          - --cap-drop
+          - ALL
+          - --security-opt
+          - no-new-privileges
+          - "{{ chess_image }}"
+      changed_when: true
+
+    - name: Verify Python chess engine responds locally
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8001/api/chess/health
+        return_content: true
+        status_code: 200
+      register: chess_health
+      retries: 8
+      delay: 2
+      until: chess_health.status == 200
+
+    - name: Confirm existing NGINX configuration exists
+      ansible.builtin.stat:
+        path: "{{ nginx_site }}"
+      register: nginx_site_stat
+      failed_when: not nginx_site_stat.stat.exists
+
+    - name: Confirm root location exists for safe insertion
+      ansible.builtin.command:
+        argv:
+          - grep
+          - -Eq
+          - '^[[:space:]]*location[[:space:]]+/[[:space:]]*\{'
+          - "{{ nginx_site }}"
+      changed_when: false
+
+    # Make a recoverable copy of the working Certbot configuration.
+    - name: Back up current HTTPS NGINX site
+      ansible.builtin.copy:
+        src: "{{ nginx_site }}"
+        dest: /root/stuff-and-things.pre-chess.nginx.backup
+        remote_src: true
+        mode: "0600"
+
+    - name: Add chess reverse proxy and validate safely
+      block:
+        - name: Insert chess API route before existing root location
+          ansible.builtin.blockinfile:
+            path: "{{ nginx_site }}"
+            marker: "    # {mark} ANSIBLE MANAGED LIGHT LABS CHESS"
+            insertbefore: '^\s*location\s+/\s*\{'
+            block: |
+                  location ^~ /api/chess/ {
+                      client_max_body_size 10k;
+                      limit_req zone=portfolio burst=8 nodelay;
+                      proxy_pass http://127.0.0.1:8001;
+                      proxy_http_version 1.1;
+                      proxy_set_header Host $host;
+                      proxy_set_header X-Real-IP $remote_addr;
+                      proxy_set_header X-Forwarded-Proto $scheme;
+                      proxy_connect_timeout 3s;
+                      proxy_read_timeout 10s;
+                  }
+        - name: Validate complete NGINX configuration
+          ansible.builtin.command: nginx -t
+          changed_when: false
+      rescue:
+        - name: Restore HTTPS site after invalid NGINX configuration
+          ansible.builtin.copy:
+            src: /root/stuff-and-things.pre-chess.nginx.backup
+            dest: "{{ nginx_site }}"
+            remote_src: true
+            mode: "0644"
+        - name: Stop because NGINX validation failed
+          ansible.builtin.fail:
+            msg: NGINX site restored. Review the chess proxy insertion before retrying.
+
+    - name: Reload NGINX with the new chess route
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
+
+    - name: Verify NGINX forwards HTTPS requests to the chess engine
+      ansible.builtin.command:
+        argv:
+          - curl
+          - -fsS
+          - --resolve
+          - lightlabs.online:443:127.0.0.1
+          - https://lightlabs.online/api/chess/health
+      register: public_chess_health
+      changed_when: false
+
+    - name: Print deployed chess endpoint
+      ansible.builtin.debug:
+        msg: "Python chess API is ready at https://lightlabs.online/api/chess/health"

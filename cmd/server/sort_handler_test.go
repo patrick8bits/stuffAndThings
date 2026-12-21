@@ -1,3 +1,8 @@
+// Package main: HTTP-level validation and sorting-result tests. The recorder lets tests
+// exercise handlers without opening a network port.
+//
+// Interview map: look for comments identifying the HTTP contract, Go language
+// features, concurrency decisions, error handling, and test assertions.
 package main
 
 import (
@@ -9,7 +14,11 @@ import (
 	"testing"
 )
 
+// TestSortHandler is a table-driven validation test covering correct JSON,
+// malformed data, array bounds, value bounds, and HTTP method restriction.
 func TestSortHandler(t *testing.T) {
+	// Each case declares a descriptive name, HTTP method, raw JSON body,
+	// and expected status. t.Run isolates failures by scenario.
 	tests := []struct {
 		name           string
 		method         string
@@ -68,6 +77,8 @@ func TestSortHandler(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			// httptest.NewRequest creates a synthetic incoming request; passing a
+			// strings.Reader models exactly the bytes an HTTP client would send.
 			request := httptest.NewRequest(
 				tt.method,
 				"/api/sort",
@@ -90,6 +101,8 @@ func TestSortHandler(t *testing.T) {
 	}
 }
 
+// TestSortHandlerResponse validates semantic correctness, not just HTTP 200:
+// each sorting trace must start with input order and end sorted ascending.
 func TestSortHandlerResponse(t *testing.T) {
 	body := `{"numbers":[42,17,95,8,63]}`
 
@@ -115,6 +128,9 @@ func TestSortHandlerResponse(t *testing.T) {
 		t.Fatalf("Failed to decode response: %v", err)
 	}
 
+	// The expected ascending slice is shared by three algorithm assertions.
+	// If any trace is empty, indexing its first/last step would panic and reveal
+	// a broken trace contract.
 	expected := []int{8, 17, 42, 63, 95}
 
 	for _, trace := range []struct {
@@ -144,6 +160,8 @@ func TestSortHandlerResponse(t *testing.T) {
 		},
 	} {
 		t.Run(trace.name, func(t *testing.T) {
+			// slices.Equal checks element-by-element integer equality. It is clearer
+			// and more type-specific than reflect.DeepEqual for []int.
 			if !slices.Equal(trace.steps[0],
 				[]int{42, 17, 95, 8, 63}) {
 				t.Error("Incorrect initial frame")

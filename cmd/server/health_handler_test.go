@@ -1,3 +1,8 @@
+// Package main: Table-driven integration-style tests for health monitoring using a local
+// httptest server that simulates healthy and unhealthy CDN nodes.
+//
+// Interview map: look for comments identifying the HTTP contract, Go language
+// features, concurrency decisions, error handling, and test assertions.
 package main
 
 import (
@@ -10,13 +15,19 @@ import (
 	"github.com/patrick8bits/stuffAndThings/internal/health"
 )
 
+// TestHealthHandler exercises the same simulator used by the application,
+// but hosted locally by httptest for isolation from external networks.
 func TestHealthHandler(t *testing.T) {
+	// NewServer starts an ephemeral local HTTP server and returns its URL.
+	// Close releases the socket when the test finishes.
 	simulator := httptest.NewServer(
 		http.HandlerFunc(health.DemoHandler),
 	)
 
 	defer simulator.Close()
 
+	// Use the test server client rather than a global client; its two-second
+	// timeout bounds accidental hangs during test failures.
 	client := simulator.Client()
 	client.Timeout = 2 * time.Second
 
@@ -24,6 +35,8 @@ func TestHealthHandler(t *testing.T) {
 
 	handler := newHealthHandler(client, targets)
 
+	// Table-driven tests share setup across sequential, concurrent, invalid
+	// mode, missing mode, and unsupported-method scenarios.
 	tests := []struct {
 		name           string
 		method         string
@@ -80,6 +93,8 @@ func TestHealthHandler(t *testing.T) {
 			}
 
 			// Only successful requests contain reports.
+			// Only HTTP 200 responses are health.Report JSON. Errors are tested
+			// through status codes and do not need to be decoded as reports.
 			if tt.expectedStatus != http.StatusOK {
 				return
 			}
@@ -98,6 +113,8 @@ func TestHealthHandler(t *testing.T) {
 				t.Errorf("Unexpected mode: %s", report.Mode)
 			}
 
+			// The simulator has six named servers, five healthy and one unhealthy;
+			// these checks prove aggregation rather than trusting status 200 alone.
 			if report.Total != 6 {
 				t.Errorf("Expected 6 servers, got %d",
 					report.Total)
@@ -117,6 +134,8 @@ func TestHealthHandler(t *testing.T) {
 				t.Fatalf("Incorrect number of results")
 			}
 
+			// Result positions must match target order even when checks run concurrently.
+			// This makes the UI output stable and helps reveal incorrect synchronization.
 			for i, result := range report.Results {
 				if result.Name != targets[i].Name {
 					t.Errorf("Incorrect server order at %d", i)

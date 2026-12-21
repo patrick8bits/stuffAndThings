@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ansible Inventory Generator | Light Labs</title>
+    <link rel="stylesheet" href="/labs/style.css" />
+    <script type="module" src="/labs/inventory.js"></script>
+    <link rel="stylesheet" href="/labs/source.css?v=2" />
+    <script defer data-manual src="/labs/prism.min.js"></script>
+    <script type="module" src="/labs/source.js?v=2"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="/"><b>L.</b> LIGHT<span>LABS</span></a>
+        <nav>
+          <a href="/">Home</a><a href="/balancer.html">Load Balancer</a
+          ><a href="/inventory.html">Ansible Inventory</a
+          ><a href="https://github.com/patrick8bits/stuffAndThings">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="row source-heading">
+        <small>LIGHT LABS &nbsp; / &nbsp; INFRASTRUCTURE</small>
+        <button id="view-source" data-widget="inventory" aria-haspopup="dialog">
+          <span aria-hidden="true">&lt;/&gt;</span> View source
+        </button>
+      </div>
+      <h1>Ansible Inventory <span>Generator.</span></h1>
+      <p>
+        Build a YAML inventory by role and data center. All edits stay in this
+        tab. Use placeholders for secrets.
+      </p>
+
+      <div class="split">
+        <section>
+          <div class="row">
+            <h2>Inventory</h2>
+            <button id="sample">Load example</button
+            ><button id="blank">Clear</button>
+          </div>
+          <label
+            >Environment<input id="env" value="production" maxlength="50"
+          /></label>
+          <p>
+            Use letters, digits and underscores for group names. Start with a
+            letter.
+          </p>
+          <div class="row">
+            <h2>Hosts</h2>
+            <button id="add" class="primary">+ Host</button>
+          </div>
+          <div id="hosts"></div>
+          <h2>Group variables</h2>
+          <p>
+            Define variables as JSON objects. Numbers and booleans retain their
+            types.
+          </p>
+          <div id="groups"></div>
+        </section>
+        <section class="preview">
+          <div class="row">
+            <h2>File preview</h2>
+            <button id="copy">Copy file</button
+            ><button class="primary" id="download">Download ZIP</button>
+          </div>
+          <p id="summary" role="status"></p>
+          <label>Inventory file<select id="files"></select></label>
+          <pre id="yaml"></pre>
+          <small id="notice" role="status"></small>
+          <p>
+            Extract the ZIP and check the inventory from its parent directory.
+          </p>
+          <code id="check"></code>
+        </section>
+      </div>
+    </main>
+    <dialog id="source-dialog" aria-labelledby="source-title">
+      <div class="row">
+        <h2 id="source-title">Source code</h2>
+        <button id="close-source" autofocus>Close ✕</button>
+      </div>
+      <div class="row source-tools">
+        <select aria-label="Source file" id="source-file"></select>
+        <button id="copy-source">Copy</button>
+        <a id="save-source" download>Download ↓</a>
+      </div>
+      <pre tabindex="0" aria-label="File contents"><code></code></pre>
+      <div role="status" id="source-info"></div>
+    </dialog>
+  </body>
+</html>

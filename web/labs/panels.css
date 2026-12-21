@@ -1,0 +1,10 @@
+/* Own the vertical rhythm here, including older cards with inline margins. */
+.ll-section[aria-labelledby="projects-heading"] {
+  row-gap: 0 !important;
+}
+.ll-section[aria-labelledby="projects-heading"] > a.ll-feature {
+  margin-bottom: 0 !important;
+}
+.ll-section[aria-labelledby="projects-heading"] > a.ll-feature + a.ll-feature {
+  margin-top: 22px !important;
+}

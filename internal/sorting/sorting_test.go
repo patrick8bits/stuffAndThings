@@ -1,11 +1,18 @@
 package sorting
 
+// FILE GUIDE: Table-driven tests apply the same input cases to all three sorting functions.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import (
 	"slices"
 	"testing"
 )
 
+// TestSortingAlgorithms validates output order, duplicates, negatives, and edge cases.
+// Go's 'testing' package automatically discovers TestXxx(t *testing.T) functions.
 func TestSortingAlgorithms(t *testing.T) {
+	// Anonymous struct literals collect named input/expected cases in one table.
+	// This pattern keeps coverage consistent without copy-paste test functions.
 	tests := []struct {
 		name     string
 		input    []int
@@ -48,6 +55,8 @@ func TestSortingAlgorithms(t *testing.T) {
 		},
 	}
 
+	// Go functions are first-class values, so the table can store each algorithm.
+	// The nested table drives all combinations of algorithms and input cases.
 	algorithms := []struct {
 		name string
 		sort func([]int) []int
@@ -61,10 +70,14 @@ func TestSortingAlgorithms(t *testing.T) {
 		t.Run(algorithm.name, func(t *testing.T) {
 			for _, tt := range tests {
 				t.Run(tt.name, func(t *testing.T) {
+					// Clone test input because algorithms sort in place; otherwise one algorithm
+					// would modify the shared test fixture used by later algorithms.
 					input := slices.Clone(tt.input)
 
 					result := algorithm.sort(input)
 
+					// Compare element values, not just whether the function returned non-nil.
+					// slices.Equal handles empty slices and different lengths correctly.
 					if !slices.Equal(result, tt.expected) {
 						t.Errorf("Expected %v, got %v",
 							tt.expected, result)

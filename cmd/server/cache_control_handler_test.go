@@ -1,3 +1,8 @@
+// Package main: HTTP-level tests for cache statistics and reset. Uses in-memory request
+// recorders, so no TCP listener or running deployment is required.
+//
+// Interview map: look for comments identifying the HTTP contract, Go language
+// features, concurrency decisions, error handling, and test assertions.
 package main
 
 import (
@@ -10,6 +15,8 @@ import (
 	"github.com/patrick8bits/stuffAndThings/internal/cache"
 )
 
+// TestCacheControlHandlers verifies that the stats/reset endpoints share
+// state and that reset clears both cached items and counters.
 func TestCacheControlHandlers(t *testing.T) {
 	service, err := cache.NewDemoService(3)
 	if err != nil {
@@ -19,7 +26,11 @@ func TestCacheControlHandlers(t *testing.T) {
 	statsHandler := newCacheStatsHandler(service)
 	resetHandler := newCacheResetHandler(service)
 
+	// Local helper constructs an in-memory Request and ResponseRecorder so each
+	// case can invoke a handler directly without starting a server.
 	call := func(handler http.HandlerFunc, method, path string) *httptest.ResponseRecorder {
+		// Mark the helper so future failures report the calling test line rather
+		// than pointing at the helper implementation.
 		t.Helper()
 
 		request := httptest.NewRequest(method, path, nil)
@@ -30,6 +41,8 @@ func TestCacheControlHandlers(t *testing.T) {
 		return recorder
 	}
 
+	// Decode the actual JSON response instead of reading service internals;
+	// this verifies the public API shape as well as the state.
 	decodeStats := func(recorder *httptest.ResponseRecorder) cache.Stats {
 		t.Helper()
 
@@ -45,6 +58,8 @@ func TestCacheControlHandlers(t *testing.T) {
 	}
 
 	// Verify the initial cache is empty.
+	// An empty service should report size 0 but still remember its configured
+	// capacity. This is the initial contract before any fetch.
 	initial := call(statsHandler, http.MethodGet, "/api/cache/stats")
 
 	if initial.Code != http.StatusOK {
@@ -58,6 +73,8 @@ func TestCacheControlHandlers(t *testing.T) {
 	}
 
 	// Populate the cache by requesting an object.
+	// Prepopulate via the real service path. Background context does not expire,
+	// so timing behavior comes from the simulated origin alone.
 	result, err := service.Fetch(context.Background(), "/video/a")
 	if err != nil {
 		t.Fatal(err)
@@ -76,6 +93,8 @@ func TestCacheControlHandlers(t *testing.T) {
 	}
 
 	// Reset using POST.
+	// Reset clears stored objects and hit/miss/eviction statistics while
+	// preserving capacity; requesting A afterward must visit the origin again.
 	reset := call(resetHandler, http.MethodPost, "/api/cache/reset")
 
 	if reset.Code != http.StatusOK {

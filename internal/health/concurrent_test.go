@@ -1,5 +1,8 @@
 package health
 
+// FILE GUIDE: Compare sequential and concurrent results for the same simulated fleet.
+// The comments are study notes; code paths and APIs remain unchanged.
+
 import (
 	"context"
 	"net/http"
@@ -8,7 +11,13 @@ import (
 	"time"
 )
 
+// TestCheckConcurrent checks that concurrency improves orchestration
+// without changing logical results or target ordering.
+// It records performance as a diagnostic instead of asserting a fragile
+// wall-clock speedup threshold.
 func TestCheckConcurrent(t *testing.T) {
+	// httptest.NewServer starts a real local HTTP server for integration-style
+	// request testing; no external network or credentials are needed.
 	server := httptest.NewServer(
 		http.HandlerFunc(DemoHandler),
 	)
@@ -21,6 +30,7 @@ func TestCheckConcurrent(t *testing.T) {
 
 	targets := DemoTargets(server.URL)
 
+	// Run the same targets in both modes for an apples-to-apples comparison.
 	sequential := CheckSequential(
 		context.Background(),
 		client,
@@ -56,6 +66,8 @@ func TestCheckConcurrent(t *testing.T) {
 		t.Fatalf("Incorrect number of results")
 	}
 
+	// Compare each result to the sequential entry at the SAME index.
+	// This catches accidental completion-order output from goroutines.
 	for i, result := range concurrent.Results {
 		expected := sequential.Results[i]
 
@@ -75,6 +87,8 @@ func TestCheckConcurrent(t *testing.T) {
 	t.Logf("Sequential: %d ms", sequential.TotalMS)
 	t.Logf("Concurrent: %d ms", concurrent.TotalMS)
 
+	// Avoid division by zero when rounding to integer milliseconds yields 0.
+	// The speedup is informative; we do not fail the test based on timing.
 	if concurrent.TotalMS > 0 {
 		speedup := float64(sequential.TotalMS) /
 			float64(concurrent.TotalMS)

@@ -1,0 +1,24 @@
+# Local preview of the Go site, Python engine, and NGINX acting together.
+# Start: docker compose -f docker-compose.chess.yml up --build
+services:
+  go:
+    build: .
+    expose:
+      - "8080"
+
+  chess:
+    build: ./chess_service
+    expose:
+      - "8001"
+    mem_limit: 256m
+    cpus: 0.7
+
+  nginx:
+    image: nginx:1.28-alpine
+    depends_on:
+      - go
+      - chess
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./deploy/local/nginx.conf:/etc/nginx/conf.d/default.conf:ro

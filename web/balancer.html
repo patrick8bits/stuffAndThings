@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Load Balancer Simulator | Light Labs</title>
+    <link rel="stylesheet" href="/labs/style.css" />
+    <script type="module" src="/labs/balancer.js?v=2"></script>
+    <link rel="stylesheet" href="/labs/source.css?v=2" />
+    <script defer data-manual src="/labs/prism.min.js"></script>
+    <script type="module" src="/labs/source.js?v=2"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="/"><b>L.</b> LIGHT<span>LABS</span></a>
+        <nav>
+          <a href="/">Home</a><a href="/balancer.html">Load Balancer</a
+          ><a href="/inventory.html">Ansible Inventory</a
+          ><a href="https://github.com/patrick8bits/stuffAndThings">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="row source-heading">
+        <small>LIGHT LABS &nbsp; / &nbsp; INFRASTRUCTURE</small>
+        <button id="view-source" data-widget="balancer" aria-haspopup="dialog">
+          <span aria-hidden="true">&lt;/&gt;</span> View source
+        </button>
+      </div>
+      <h1>Load Balancer <span>Simulator.</span></h1>
+      <p>
+        Route simulated traffic, take servers offline and compare five
+        scheduling algorithms.
+      </p>
+
+      <section class="bar">
+        <label
+          >Algorithm<select id="algo">
+            <option>Round robin</option>
+            <option>Weighted round robin</option>
+            <option>Least connections</option>
+            <option>IP hash</option>
+            <option>Random</option>
+          </select></label
+        >
+        <label
+          >Requests / sec <output id="rateOut">12</output
+          ><input id="rate" type="range" min="1" max="100" value="12"
+        /></label>
+        <label
+          >Client IPs<select id="clients">
+            <option>1</option>
+            <option>4</option>
+            <option selected>32</option>
+            <option>128</option>
+          </select></label
+        >
+        <button class="primary" id="run">Pause</button
+        ><button id="step">+1 request</button
+        ><button id="clear">Reset stats</button>
+      </section>
+      <p id="hint"></p>
+      <div class="metrics"></div>
+      <section>
+        <div class="row">
+          <h2>Request flow</h2>
+          <small id="status"></small><button id="add">+ Server</button>
+        </div>
+        <p class="route-key">
+          Each dot matches its destination server. Dashed routes are offline.
+        </p>
+        <svg
+          viewBox="0 0 900 200"
+          role="img"
+          aria-label="Simulated traffic moving from clients through the balancer to online servers"
+        ></svg>
+        <div id="pool"></div>
+        <p>
+          Share is based on routed requests. Offline servers drop in-flight
+          requests. Changing algorithms resets statistics.
+        </p>
+      </section>
+      <section>
+        <h2>Routing log</h2>
+        <pre id="log"></pre>
+      </section>
+    </main>
+    <dialog id="source-dialog" aria-labelledby="source-title">
+      <div class="row">
+        <h2 id="source-title">Source code</h2>
+        <button id="close-source" autofocus>Close ✕</button>
+      </div>
+      <div class="row source-tools">
+        <select aria-label="Source file" id="source-file"></select>
+        <button id="copy-source">Copy</button>
+        <a id="save-source" download>Download ↓</a>
+      </div>
+      <pre tabindex="0" aria-label="File contents"><code></code></pre>
+      <div role="status" id="source-info"></div>
+    </dialog>
+  </body>
+</html>
