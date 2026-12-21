@@ -36,8 +36,10 @@ for (const filename of ["index.html", "go.html", "chess.html"]) {
   if (!nav) throw new Error(`No navigation found in ${filename}. No files changed.`);
   if (!/href=["']\/qr\.html["']/.test(nav[0])) {
     const chessLink = /<a\b[^>]*href=["']\/chess\.html["'][^>]*>[\s\S]*?<\/a>/i;
-    if (!chessLink.test(nav[0])) throw new Error(`Chess nav link missing in ${filename}. No files changed.`);
-    const updatedNav = nav[0].replace(chessLink, match => match + eol + '      <a href="/qr.html">QR Generator</a>');
+    const qrLink = '      <a href="/qr.html">QR Generator</a>';
+    const updatedNav = chessLink.test(nav[0])
+     ? nav[0].replace(chessLink, match => match + eol + qrLink)
+     : nav[0].replace(/<\/nav>/i, match => qrLink + eol + "    " + match);
     next = next.slice(0, nav.index) + updatedNav + next.slice(nav.index + nav[0].length);
   }
   if (filename === "index.html" && !/<a\b[^>]*class=["'][^"']*ll-feature[^"']*["'][^>]*href=["']\/qr\.html["']/i.test(next)) {
