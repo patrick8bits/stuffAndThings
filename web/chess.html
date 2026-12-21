@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1222">
+  <meta name="description" content="Play a custom Python chess opponent with minimax, alpha-beta pruning, and live search statistics.">
+  <title>Python Chess Engine | Light Labs</title>
+  <link rel="stylesheet" href="/css/lightlabs.css?v=1">
+  <link rel="stylesheet" href="/css/chess.css?v=1">
+  <script defer src="/js/chess.js?v=1"></script>
+</head>
+<body class="ll-page">
+  <div class="ll-glow" aria-hidden="true"></div>
+  <header class="ll-topbar">
+    <a class="ll-brand" href="/" aria-label="Light Labs home">
+      <span class="ll-mark" aria-hidden="true">L<span>.</span></span>
+      <span>LIGHT<span class="ll-brand-light">LABS</span></span>
+    </a>
+    <nav class="ll-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/go.html">Go Portfolio</a>
+      <a href="/chess.html" aria-current="page">Python Chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="ll-main chess-main">
+    <section class="ll-hero ll-hero-inner chess-hero">
+      <p class="ll-breadcrumb"><a href="/">Light Labs</a> / Python Engineering</p>
+      <div class="ll-eyebrow"><span class="ll-pulse" aria-hidden="true"></span> CUSTOM AI · SEARCH · GAME THEORY</div>
+      <h1>Python Chess <em>Engine.</em></h1>
+      <p>Challenge a small chess engine written in Python. The rules come from the chess library; the move selection, evaluation, and alpha-beta search are implemented here.</p>
+    </section>
+
+    <section class="chess-layout" aria-label="Interactive chess game">
+      <div class="chess-board-panel">
+        <div class="chess-board-head"><span><span class="chess-indicator"></span> YOU PLAY WHITE</span><span>PYTHON PLAYS BLACK</span></div>
+        <div id="chess-board" class="chess-board" role="group" aria-label="Chessboard with White at the bottom"></div>
+        <div id="chess-promotion" class="chess-promotion" hidden>
+          <strong>Promote your pawn to:</strong>
+          <div id="chess-promotion-options" class="chess-promotion-buttons"></div>
+        </div>
+        <p class="chess-guide">Select a piece, then select a highlighted destination. You can undo your previous turn.</p>
+      </div>
+
+      <aside class="chess-sidebar">
+        <div class="chess-panel chess-controls">
+          <div class="chess-panel-top"><span class="chess-label">MATCH CONTROLS</span><span class="chess-pill">ENGINE v1</span></div>
+          <h2>Play the engine</h2>
+          <label for="chess-difficulty">Difficulty</label>
+          <select id="chess-difficulty">
+            <option value="beginner">Beginner · varied legal moves</option>
+            <option value="intermediate" selected>Intermediate · depth 2</option>
+            <option value="advanced">Advanced · depth 3</option>
+          </select>
+          <div class="chess-actions">
+            <button type="button" id="chess-new">New game</button>
+            <button type="button" id="chess-undo" class="chess-secondary" disabled>Undo turn</button>
+          </div>
+          <p class="chess-status" id="chess-status" role="status" aria-live="polite">Connecting to the chess engine…</p>
+        </div>
+
+        <div class="chess-panel">
+          <span class="chess-label">AI TELEMETRY</span>
+          <h2>Inside the search</h2>
+          <div class="chess-metrics">
+            <div><span>Depth reached</span><strong id="chess-depth">—</strong></div>
+            <div><span>Positions searched</span><strong id="chess-nodes">—</strong></div>
+            <div><span>Decision time</span><strong id="chess-time">—</strong></div>
+            <div><span>Position score</span><strong id="chess-eval">—</strong></div>
+          </div>
+          <p id="chess-explanation" class="chess-explanation">Make a move to see how the engine evaluates its options.</p>
+          <p class="chess-note">Score is measured in pawns: positive favors White. This is a deliberately modest engine, not a commercial chess AI.</p>
+        </div>
+
+        <div class="chess-panel">
+          <span class="chess-label">GAME RECORD</span>
+          <h2>Moves</h2>
+          <ol id="chess-history" class="chess-history" aria-label="Move history"><li>No moves yet.</li></ol>
+        </div>
+      </aside>
+    </section>
+
+    <section class="chess-source-wrap" aria-labelledby="chess-source-title">
+      <span class="chess-label">EXPLORE THE IMPLEMENTATION</span>
+      <h2 id="chess-source-title">Read the Python source</h2>
+      <p>The engine uses minimax in negamax form, alpha-beta pruning, iterative deepening, and a small positional evaluation function. Inspect the actual, commented source below.</p>
+      <details class="chess-source" data-module="engine">
+        <summary>Engine logic — engine.py</summary>
+        <pre><code>Open to load source…</code></pre>
+      </details>
+      <details class="chess-source" data-module="api">
+        <summary>HTTP / JSON API — app.py</summary>
+        <pre><code>Open to load source…</code></pre>
+      </details>
+    </section>
+  </main>
+  <footer class="ll-footer"><span>© 2026 Light Labs</span><span><a href="/">Back to projects</a></span></footer>
+</body>
+</html>

@@ -1,58 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stuff and Things</title>
-    <link rel="stylesheet" href="/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1222">
+  <meta name="description" content="Light Labs is a home for hands-on software engineering projects, tools, and technical experiments.">
+  <title>Light Labs | Engineering Projects &amp; Experiments</title>
+  <link rel="stylesheet" href="/css/lightlabs.css?v=1">
+  <link rel="stylesheet" href="/css/lightlabs-chess-addon.css?v=2">
 </head>
-<body>
+<body class="ll-page">
+  <div class="ll-glow" aria-hidden="true"></div>
+  <header class="ll-topbar">
+    <a class="ll-brand" href="/" aria-label="Light Labs home">
+      <span class="ll-mark" aria-hidden="true">L<span>.</span></span>
+      <span>LIGHT<span class="ll-brand-light">LABS</span></span>
+    </a>
+    <nav class="ll-nav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/go.html">Go Portfolio</a>
+      <a href="/chess.html">Python Chess Engine</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-    <header>
-        <h2>Stuff &amp; Things</h2>
-    </header>
+  <main class="ll-main">
+    <section class="ll-hero" aria-labelledby="hero-title">
+      <div class="ll-eyebrow"><span class="ll-pulse" aria-hidden="true"></span> SOFTWARE · INFRASTRUCTURE · EXPERIMENTATION</div>
+      <h1 id="hero-title">Ideas, <em>engineered.</em></h1>
+      <p>Light Labs is a home for practical software projects, infrastructure experiments, and the ideas worth building into something real.</p>
+    </section>
 
-    <main>
-        <section class="hero">
-            <span>GO DEVELOPMENT PORTFOLIO</span>
-            <h1>Stuff &amp; Things</h1>
-            <p>Exploring software engineering,
-               infrastructure automation, and Go.</p>
-        </section>
+    <section class="ll-section" aria-labelledby="projects-heading">
+      <div class="ll-section-heading">
+        <div>
+          <p class="ll-kicker">FEATURED WORK</p>
+          <h2 id="projects-heading">Explore the projects</h2>
+        </div>
+        <p>Code you can run, interact with, and inspect.</p>
+      </div>
 
-        <section class="widgets">
+      <a class="ll-feature" href="/go.html" aria-label="Explore the Go engineering portfolio">
+        <div class="ll-feature-copy">
+          <span class="ll-feature-tag"><span class="ll-tag-dot" aria-hidden="true"></span> INTERACTIVE PORTFOLIO</span>
+          <h3>Go Engineering <span>Portfolio</span></h3>
+          <p>Explore practical Go implementations of sorting algorithms, concurrent health monitoring, and CDN-style caching, backed by APIs and working source code.</p>
+          <div class="ll-chips" aria-label="Featured topics">
+            <span>Algorithms</span><span>Concurrency</span><span>CDN &amp; Caching</span><span>REST APIs</span>
+          </div>
+          <span class="ll-cta">Explore the portfolio <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="ll-feature-art" aria-hidden="true">
+          <div class="ll-code-card">
+            <div class="ll-code-dots"><i></i><i></i><i></i></div>
+            <div class="ll-code-line"><b>func</b> main() <span>{</span></div>
+            <div class="ll-code-line ll-indented"><b>go</b> buildIdeas()</div>
+            <div class="ll-code-line ll-indented"><b>go</b> learnByDoing()</div>
+            <div class="ll-code-line"><span>}</span></div>
+          </div>
+          <div class="ll-art-orb"></div>
+        </div>
+      </a>
+      <a class="ll-feature ll-feature-chess" href="/chess.html" aria-label="Play the Python chess engine and inspect its source code">
+        <div class="ll-feature-copy">
+          <span class="ll-feature-tag"><span class="ll-tag-dot" aria-hidden="true"></span> PLAYABLE ENGINE</span>
+          <h3>Python Chess <span>Engine</span></h3>
+          <p>Play against a custom Python chess opponent with three difficulty settings, negamax search, and alpha-beta pruning. Inspect the commented engine and API source code.</p>
+          <div class="ll-chips" aria-label="Featured topics">
+            <span>Python</span><span>Search Algorithms</span><span>Game Theory</span><span>REST API</span>
+          </div>
+          <span class="ll-cta">Challenge the engine <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="ll-feature-art ll-chess-art" aria-hidden="true">
+          <div class="ll-chess-piece">♞</div>
+          <div class="ll-art-orb"></div>
+        </div>
+      </a>
+    </section>
 
-            <article class="widget">
-              <h2>Sorting Visualizer</h2>
-              <p>Explore sorting algorithms in action.</p>
-              <a href="/sorting.html">Open Visualizer &rarr;</a>
-            </article>
+    <section class="ll-next" aria-label="Future projects">
+      <span class="ll-next-icon" aria-hidden="true">✦</span>
+      <div><strong>Built to keep evolving.</strong><p>More interactive software projects and engineering experiments are on the way.</p></div>
+    </section>
+  </main>
 
-            <article class="widget">
-                <h2>Health Monitor</h2>
-                <p>Concurrent server health monitoring.</p>
-                <a href="/health.html">Open Health Monitor &rarr;</a>
-            </article>
-
-            <article class="widget">
-                <h2>CDN Cache Simulator</h2>
-
-                <p>
-                    Explore LRU caching, origin latency,
-                    cache evictions, and concurrent requests.
-                </p>
-
-                <a href="/cache.html">
-                    Open Cache Simulator &rarr;
-                </a>
-            </article>
-
-        </section>
-    </main>
-
-    <footer>
-        Built with Go, HTML, CSS, and JavaScript
-    </footer>
-
+  <footer class="ll-footer"><span>© 2026 Light Labs</span><span>Built with curiosity and code.</span></footer>
 </body>
 </html>

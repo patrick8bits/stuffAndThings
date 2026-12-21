@@ -1,0 +1,2 @@
+# Keep source inputs identical for builds on Windows and Linux.
+* text=auto eol=lf

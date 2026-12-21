@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1222">
+  <meta name="description" content="Generate customizable QR codes from website URLs. A TypeScript and Canvas project from Light Labs.">
+  <title>QR Code Generator | Light Labs</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Light Labs home">
+      <span class="brand-mark" aria-hidden="true">L<span>.</span></span>
+      <span>LIGHT<span class="mint">LABS</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/go.html">Go Portfolio</a>
+      <a href="/chess.html">Python Chess</a>
+      <a href="/qr.html" aria-current="page">QR Generator</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="main">
+    <section class="hero">
+      <p class="breadcrumb"><a href="/">Light Labs</a> / TypeScript Engineering</p>
+      <h1>QR Code <em>Generator.</em></h1>
+      <p>Turn any web address into a customizable QR code. Create, preview and export it directly in your browser.</p>
+    </section>
+
+    <section class="workspace" aria-label="QR code generator">
+      <form id="qr-form" class="panel controls" novalidate>
+        <h2>Customize your code</h2>
+        <label for="url">Website URL</label>
+        <div class="url-field">
+          <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+                 placeholder="https://example.com" value="https://lightlabs.online" aria-describedby="url-help feedback">
+          <button id="clear" type="button" class="secondary" aria-label="Clear URL">Clear</button>
+        </div>
+        <p class="hint" id="url-help">HTTPS is added automatically if you omit it.</p>
+        <div class="option-grid">
+          <div>
+            <label for="foreground">QR color</label>
+            <div class="color-field"><input type="color" id="foreground" value="#102030"><output id="foreground-value">#102030</output></div>
+          </div>
+          <div>
+            <label for="background">Background</label>
+            <div class="color-field"><input type="color" id="background" value="#ffffff"><output id="background-value">#FFFFFF</output></div>
+          </div>
+          <div>
+            <label for="size">Image size</label>
+            <select id="size">
+              <option value="256">256 × 256 px</option>
+              <option value="512" selected>512 × 512 px</option>
+              <option value="1024">1024 × 1024 px</option>
+              <option value="2048">2048 × 2048 px</option>
+            </select>
+          </div>
+          <div>
+            <label for="correction">Error correction</label>
+            <select id="correction">
+              <option value="L">Low · 7%</option>
+              <option value="M" selected>Medium · 15%</option>
+              <option value="Q">Quartile · 25%</option>
+              <option value="H">High · 30%</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">Higher error correction improves resilience to damage, but increases code density.</p>
+        <div class="buttons form-actions">
+          <button type="submit" class="primary">Generate QR code</button>
+          <button id="reset" type="button" class="secondary">Reset</button>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite">Preparing preview…</p>
+        <div class="privacy"><span aria-hidden="true">●</span> Your URL is processed locally, never sent to a QR generation server.</div>
+      </form>
+      <section class="panel preview" aria-labelledby="preview-heading">
+        <div class="preview-header">
+          <h2 id="preview-heading">Live preview</h2>
+          <span id="preview-status" class="status">Waiting</span>
+        </div>
+        <div class="preview-stage">
+          <canvas id="qr-canvas" aria-label="Generated QR code"></canvas>
+          <div id="empty" hidden>Enter a valid URL to see your QR code.</div>
+        </div>
+        <div class="encoded">
+          <span>Encoded URL</span>
+          <output id="encoded-url">—</output>
+        </div>
+        <div class="metrics">
+          <div><span>Dimensions</span><strong id="metric-size">—</strong></div>
+          <div><span>QR matrix</span><strong id="metric-matrix">—</strong></div>
+          <div><span>Correction</span><strong id="metric-level">—</strong></div>
+        </div>
+        <div class="buttons download-actions">
+          <button id="png" type="button" class="primary" disabled>Download PNG</button>
+          <button id="svg" type="button" class="secondary" disabled>Download SVG</button>
+          <button id="copy" type="button" class="secondary" disabled>Copy image</button>
+        </div>
+        <p class="hint">Print or share the exported image. Test it with a phone before using it publicly.</p>
+      </section>
+    </section>
+    <section class="engineering" aria-labelledby="engineering-title">
+      <h2 id="engineering-title">Under the hood</h2>
+      <div class="engineering-grid">
+        <article><h3>TypeScript</h3><p>Strongly typed configuration, URL validation and separated rendering logic.</p></article>
+        <article><h3>QR encoding</h3><p>Reed–Solomon error correction and matrix generation through the qrcode library; Canvas and SVG render the same matrix.</p></article>
+        <article><h3>Build &amp; testing</h3><p>Vite bundles assets for static deployment. Vitest verifies validation, geometry and QR decoding.</p></article>
+      </div>
+      <a class="source-link" href="https://github.com/patrick8bits/stuffAndThings/tree/main/qr-widget" target="_blank" rel="noopener noreferrer">Explore the source code ↗</a>
+    </section>
+  </main>
+  <footer><span>© 2026 Light Labs</span><span>Built with curiosity and code.</span></footer>
+  <noscript><p class="noscript">JavaScript is required to generate QR codes locally.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
