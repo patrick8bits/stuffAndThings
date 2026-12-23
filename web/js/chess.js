@@ -59,7 +59,8 @@ function renderBoard() {
       if (piece) {
         const token = document.createElement("span");
         token.className = "piece " + (piece === piece.toUpperCase() ? "white" : "black");
-        token.textContent = PIECES[piece];
+        if (typeof chessArtwork === "undefined") token.textContent = PIECES[piece];
+        else chessArtwork.token(token, piece, PIECES[piece]);
         button.appendChild(token);
       }
       if (file === 0) {

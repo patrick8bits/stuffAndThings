@@ -8,7 +8,9 @@
   <title>Python Chess Engine | Light Labs</title>
   <link rel="stylesheet" href="/css/lightlabs.css?v=1">
   <link rel="stylesheet" href="/css/chess.css?v=1">
-  <script defer src="/js/chess.js?v=1"></script>
+  <link rel="stylesheet" href="/chess-art/board.css?v=1">
+  <script defer src="/chess-art/pieces.js?v=1"></script>
+  <script defer src="/js/chess.js?v=2"></script>
   <link rel="stylesheet" href="/site-nav/bar.css">
   <script defer src="/site-nav/bar.js"></script>
 </head>
@@ -65,6 +67,21 @@
         <div id="chess-promotion" class="chess-promotion" hidden>
           <strong>Promote your pawn to:</strong>
           <div id="chess-promotion-options" class="chess-promotion-buttons"></div>
+        </div>
+        <div class="chess-appearance">
+          <label>Board color<select id="chess-palette">
+            <option value="lagoon">Lagoon</option>
+            <option value="walnut">Walnut</option>
+            <option value="sage">Sage</option>
+            <option value="glacier">Glacier</option>
+            <option value="plum">Plum</option>
+            <option value="original">Original</option>
+          </select></label>
+          <label>Pieces<select id="chess-set">
+            <option value="studio">Studio</option>
+            <option value="ink">Silhouette</option>
+            <option value="symbols">Original</option>
+          </select></label>
         </div>
         <p class="chess-guide">Select a piece, then select a highlighted destination. You can undo your previous turn.</p>
       </div>
