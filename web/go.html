@@ -7,23 +7,48 @@
   <meta name="description" content="Explore Go software engineering demonstrations: sorting, concurrent health monitoring, and CDN caching.">
   <title>Go Engineering Portfolio | Light Labs</title>
   <link rel="stylesheet" href="/css/lightlabs.css?v=1">
+  <link rel="stylesheet" href="/site-nav/bar.css">
+  <script defer src="/site-nav/bar.js"></script>
 </head>
 <body class="ll-page">
   <div class="ll-glow" aria-hidden="true"></div>
-  <header class="ll-topbar">
-    <a class="ll-brand" href="/" aria-label="Light Labs home">
-      <span class="ll-mark" aria-hidden="true">L<span>.</span></span>
-      <span>LIGHT<span class="ll-brand-light">LABS</span></span>
-    </a>
-    <nav class="ll-nav" aria-label="Main navigation">
+  <header id="ll-bar">
+  <a class="skip" href="#ll-content">Skip to content</a>
+  <div class="inner">
+    <a class="wordmark" href="/" aria-label="Light Labs home"><b aria-hidden="true">L.</b><span>LIGHT<i>LABS</i></span></a>
+    <button type="button" aria-controls="ll-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="ll-links" aria-label="Main navigation">
       <a href="/">Home</a>
-      <a href="/go.html" aria-current="page">Go Portfolio</a>
-      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="/qr.html">QR Generator</a>
+      <details class="selected">
+        <summary>Go portfolio</summary>
+        <div>
+          <a href="/go.html" aria-current="page">Go portfolio overview</a>
+          <a href="/sorting.html">Sorting visualizer</a>
+          <a href="/health.html">CDN health monitor</a>
+          <a href="/cache.html">CDN cache simulator</a>
+        </div>
+      </details>
+      <details>
+        <summary>Infrastructure</summary>
+        <div>
+          <a href="/balancer.html">Load balancer</a>
+          <a href="/inventory.html">Ansible inventory</a>
+        </div>
+      </details>
+      <details>
+        <summary>Generators</summary>
+        <div>
+          <a href="/qr.html">QR code</a>
+          <a href="/koch.html">Koch snowflake</a>
+        </div>
+      </details>
+      <a href="/chess.html">Python chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub <span class="out" aria-hidden="true"></span></a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main class="ll-main">
+  <main class="ll-main" id="ll-content" tabindex="-1">
     <section class="ll-hero ll-hero-inner" aria-labelledby="go-heading">
       <p class="ll-breadcrumb"><a href="/">Light Labs</a><span aria-hidden="true"> / </span> Go Engineering</p>
       <div class="ll-eyebrow"><span class="ll-pulse" aria-hidden="true"></span> WORKING DEMONSTRATIONS &amp; SOURCE CODE</div>
@@ -63,6 +88,6 @@
       <div><strong>Built beyond the browser.</strong><p>Go, JavaScript, Docker, GitHub Actions, Ansible, NGINX, and HTTPS.</p></div>
     </section>
   </main>
-  <footer class="ll-footer"><span>© 2026 Light Labs</span><span><a href="/">Back to Light Labs</a></span></footer>
+  <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="/">All projects</a></footer>
 </body>
 </html>

@@ -9,19 +9,46 @@
     <link rel="stylesheet" href="/labs/source.css?v=2" />
     <script defer data-manual src="/labs/prism.min.js"></script>
     <script type="module" src="/labs/source.js?v=2"></script>
-  </head>
+    <link rel="stylesheet" href="/site-nav/bar.css">
+  <script defer src="/site-nav/bar.js"></script>
+</head>
   <body>
-    <header>
-      <div>
-        <a class="brand" href="/"><b>L.</b> LIGHT<span>LABS</span></a>
-        <nav>
-          <a href="/">Home</a><a href="/balancer.html">Load Balancer</a
-          ><a href="/inventory.html">Ansible Inventory</a
-          ><a href="https://github.com/patrick8bits/stuffAndThings">GitHub ↗</a>
-        </nav>
-      </div>
-    </header>
-    <main>
+    <header id="ll-bar">
+  <a class="skip" href="#ll-content">Skip to content</a>
+  <div class="inner">
+    <a class="wordmark" href="/" aria-label="Light Labs home"><b aria-hidden="true">L.</b><span>LIGHT<i>LABS</i></span></a>
+    <button type="button" aria-controls="ll-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="ll-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details>
+        <summary>Go portfolio</summary>
+        <div>
+          <a href="/go.html">Go portfolio overview</a>
+          <a href="/sorting.html">Sorting visualizer</a>
+          <a href="/health.html">CDN health monitor</a>
+          <a href="/cache.html">CDN cache simulator</a>
+        </div>
+      </details>
+      <details class="selected">
+        <summary>Infrastructure</summary>
+        <div>
+          <a href="/balancer.html" aria-current="page">Load balancer</a>
+          <a href="/inventory.html">Ansible inventory</a>
+        </div>
+      </details>
+      <details>
+        <summary>Generators</summary>
+        <div>
+          <a href="/qr.html">QR code</a>
+          <a href="/koch.html">Koch snowflake</a>
+        </div>
+      </details>
+      <a href="/chess.html">Python chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub <span class="out" aria-hidden="true"></span></a>
+    </nav>
+  </div>
+</header>
+    <main id="ll-content" tabindex="-1">
       <div class="row source-heading">
         <small>LIGHT LABS &nbsp; / &nbsp; INFRASTRUCTURE</small>
         <button id="view-source" data-widget="balancer" aria-haspopup="dialog">
@@ -86,6 +113,7 @@
         <pre id="log"></pre>
       </section>
     </main>
+  <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="/">All projects</a></footer>
     <dialog id="source-dialog" aria-labelledby="source-title">
       <div class="row">
         <h2 id="source-title">Source code</h2>

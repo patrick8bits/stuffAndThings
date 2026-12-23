@@ -4,16 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorting Visualizer | Light Labs</title>
-    <link rel="stylesheet" href="/css/style.css?v=2">
+    <link rel="stylesheet" href="/css/style.css?v=9">
+  <link rel="stylesheet" href="/site-nav/bar.css">
+  <script defer src="/site-nav/bar.js"></script>
 </head>
 <body>
 
-    <header>
-        <h2>Light Labs</h2>
-        <a href="/go.html">Go Portfolio</a>
-    </header>
+    <header id="ll-bar">
+  <a class="skip" href="#ll-content">Skip to content</a>
+  <div class="inner">
+    <a class="wordmark" href="/" aria-label="Light Labs home"><b aria-hidden="true">L.</b><span>LIGHT<i>LABS</i></span></a>
+    <button type="button" aria-controls="ll-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="ll-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details class="selected">
+        <summary>Go portfolio</summary>
+        <div>
+          <a href="/go.html">Go portfolio overview</a>
+          <a href="/sorting.html" aria-current="page">Sorting visualizer</a>
+          <a href="/health.html">CDN health monitor</a>
+          <a href="/cache.html">CDN cache simulator</a>
+        </div>
+      </details>
+      <details>
+        <summary>Infrastructure</summary>
+        <div>
+          <a href="/balancer.html">Load balancer</a>
+          <a href="/inventory.html">Ansible inventory</a>
+        </div>
+      </details>
+      <details>
+        <summary>Generators</summary>
+        <div>
+          <a href="/qr.html">QR code</a>
+          <a href="/koch.html">Koch snowflake</a>
+        </div>
+      </details>
+      <a href="/chess.html">Python chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub <span class="out" aria-hidden="true"></span></a>
+    </nav>
+  </div>
+</header>
 
-    <main>
+    <main id="ll-content" tabindex="-1">
         <h1>Sorting Algorithm Visualizer</h1>
 
         <p>Compare three sorting algorithms executing in Go.</p>
@@ -101,10 +134,7 @@
 
         </section>
     </main>
-
-    <footer>
-        Powered by Go, HTML, CSS, and JavaScript
-    </footer>
+  <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="/go.html">Go portfolio</a></footer>
 
     <script src="/js/sorting.js?v=2"></script>
 

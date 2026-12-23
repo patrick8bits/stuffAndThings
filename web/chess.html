@@ -9,24 +9,48 @@
   <link rel="stylesheet" href="/css/lightlabs.css?v=1">
   <link rel="stylesheet" href="/css/chess.css?v=1">
   <script defer src="/js/chess.js?v=1"></script>
+  <link rel="stylesheet" href="/site-nav/bar.css">
+  <script defer src="/site-nav/bar.js"></script>
 </head>
 <body class="ll-page">
   <div class="ll-glow" aria-hidden="true"></div>
-  <header class="ll-topbar">
-    <a class="ll-brand" href="/" aria-label="Light Labs home">
-      <span class="ll-mark" aria-hidden="true">L<span>.</span></span>
-      <span>LIGHT<span class="ll-brand-light">LABS</span></span>
-    </a>
-    <nav class="ll-nav" aria-label="Main navigation">
+  <header id="ll-bar">
+  <a class="skip" href="#ll-content">Skip to content</a>
+  <div class="inner">
+    <a class="wordmark" href="/" aria-label="Light Labs home"><b aria-hidden="true">L.</b><span>LIGHT<i>LABS</i></span></a>
+    <button type="button" aria-controls="ll-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="ll-links" aria-label="Main navigation">
       <a href="/">Home</a>
-      <a href="/go.html">Go Portfolio</a>
-      <a href="/chess.html" aria-current="page">Python Chess</a>
-      <a href="/qr.html">QR Generator</a>
-      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <details>
+        <summary>Go portfolio</summary>
+        <div>
+          <a href="/go.html">Go portfolio overview</a>
+          <a href="/sorting.html">Sorting visualizer</a>
+          <a href="/health.html">CDN health monitor</a>
+          <a href="/cache.html">CDN cache simulator</a>
+        </div>
+      </details>
+      <details>
+        <summary>Infrastructure</summary>
+        <div>
+          <a href="/balancer.html">Load balancer</a>
+          <a href="/inventory.html">Ansible inventory</a>
+        </div>
+      </details>
+      <details>
+        <summary>Generators</summary>
+        <div>
+          <a href="/qr.html">QR code</a>
+          <a href="/koch.html">Koch snowflake</a>
+        </div>
+      </details>
+      <a href="/chess.html" aria-current="page">Python chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub <span class="out" aria-hidden="true"></span></a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main class="ll-main chess-main">
+  <main class="ll-main chess-main" id="ll-content" tabindex="-1">
     <section class="ll-hero ll-hero-inner chess-hero">
       <p class="ll-breadcrumb"><a href="/">Light Labs</a> / Python Engineering</p>
       <div class="ll-eyebrow"><span class="ll-pulse" aria-hidden="true"></span> CUSTOM AI · SEARCH · GAME THEORY</div>
@@ -97,6 +121,6 @@
       </details>
     </section>
   </main>
-  <footer class="ll-footer"><span>© 2026 Light Labs</span><span><a href="/">Back to projects</a></span></footer>
+  <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="/">All projects</a></footer>
 </body>
 </html>

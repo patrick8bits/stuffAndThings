@@ -9,25 +9,48 @@
   <link rel="stylesheet" href="/css/lightlabs.css?v=1">
   <link rel="stylesheet" href="/css/lightlabs-chess-addon.css?v=2">
   <link rel="stylesheet" href="/labs/panels.css?v=2">
+  <link rel="stylesheet" href="/site-nav/bar.css">
+  <script defer src="/site-nav/bar.js"></script>
 </head>
 <body class="ll-page">
   <div class="ll-glow" aria-hidden="true"></div>
-  <header class="ll-topbar">
-    <a class="ll-brand" href="/" aria-label="Light Labs home">
-      <span class="ll-mark" aria-hidden="true">L<span>.</span></span>
-      <span>LIGHT<span class="ll-brand-light">LABS</span></span>
-    </a>
-    <nav class="ll-nav" aria-label="Main navigation">
+  <header id="ll-bar">
+  <a class="skip" href="#ll-content">Skip to content</a>
+  <div class="inner">
+    <a class="wordmark" href="/" aria-label="Light Labs home"><b aria-hidden="true">L.</b><span>LIGHT<i>LABS</i></span></a>
+    <button type="button" aria-controls="ll-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="ll-links" aria-label="Main navigation">
       <a href="/" aria-current="page">Home</a>
-      <a href="/go.html">Go Portfolio</a>
-      <a href="/chess.html">Python Chess Engine</a>
-      <a href="/qr.html">QR Generator</a>
-      <a href="/koch.html">Koch Snowflake</a>
-      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      <details>
+        <summary>Go portfolio</summary>
+        <div>
+          <a href="/go.html">Go portfolio overview</a>
+          <a href="/sorting.html">Sorting visualizer</a>
+          <a href="/health.html">CDN health monitor</a>
+          <a href="/cache.html">CDN cache simulator</a>
+        </div>
+      </details>
+      <details>
+        <summary>Infrastructure</summary>
+        <div>
+          <a href="/balancer.html">Load balancer</a>
+          <a href="/inventory.html">Ansible inventory</a>
+        </div>
+      </details>
+      <details>
+        <summary>Generators</summary>
+        <div>
+          <a href="/qr.html">QR code</a>
+          <a href="/koch.html">Koch snowflake</a>
+        </div>
+      </details>
+      <a href="/chess.html">Python chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub <span class="out" aria-hidden="true"></span></a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main class="ll-main">
+  <main class="ll-main" id="ll-content" tabindex="-1">
     <section class="ll-hero" aria-labelledby="hero-title">
       <div class="ll-eyebrow"><span class="ll-pulse" aria-hidden="true"></span> SOFTWARE · INFRASTRUCTURE · EXPERIMENTATION</div>
       <h1 id="hero-title">Ideas, <em>engineered.</em></h1>
@@ -99,7 +122,7 @@
           <div class="ll-art-orb"></div>
         </div>
       </a>
-      <a class="ll-feature" style="margin-top:22px" href="/balancer.html">
+      <a class="ll-feature" href="/balancer.html">
         <div class="ll-feature-copy">
           <span class="ll-feature-tag"><span class="ll-tag-dot" aria-hidden="true"></span> INFRASTRUCTURE</span>
           <h3>Load Balancer <span>Simulator</span></h3>
@@ -117,7 +140,7 @@
           <div class="ll-art-orb"></div>
         </div>
       </a>
-      <a class="ll-feature" style="margin-top:22px" href="/inventory.html">
+      <a class="ll-feature" href="/inventory.html">
         <div class="ll-feature-copy">
           <span class="ll-feature-tag"><span class="ll-tag-dot" aria-hidden="true"></span> INFRASTRUCTURE</span>
           <h3>Ansible Inventory <span>Generator</span></h3>
@@ -136,7 +159,7 @@
           <div class="ll-art-orb"></div>
         </div>
       </a>
-      <a class="ll-feature" style="margin-top:22px" href="/koch.html">
+      <a class="ll-feature" href="/koch.html">
         <div class="ll-feature-copy">
           <span class="ll-feature-tag"><span class="ll-tag-dot"></span> MATHEMATICS</span>
           <h3>Koch <span>Snowflake</span></h3>
@@ -153,7 +176,6 @@
       <div><strong>Built to keep evolving.</strong><p>More interactive software projects and engineering experiments are on the way.</p></div>
     </section>
   </main>
-
-  <footer class="ll-footer"><span>© 2026 Light Labs</span><span>Built with curiosity and code.</span></footer>
+  <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="#ll-bar">Back to top</a></footer>
 </body>
 </html>

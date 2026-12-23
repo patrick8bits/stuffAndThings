@@ -6,24 +6,48 @@
   <meta name="theme-color" content="#0b1222">
   <meta name="description" content="Generate customizable QR codes from website URLs. A TypeScript and Canvas project from Light Labs.">
   <title>QR Code Generator | Light Labs</title>
+  <link rel="stylesheet" href="/site-nav/bar.css">
+  <script defer src="/site-nav/bar.js"></script>
   <script type="module" crossorigin src="/qr-assets/qr-DtTnDI8K.js"></script>
   <link rel="stylesheet" crossorigin href="/qr-assets/qr-B5eC1XMm.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Light Labs home">
-      <span class="brand-mark" aria-hidden="true">L<span>.</span></span>
-      <span>LIGHT<span class="mint">LABS</span></span>
-    </a>
-    <nav aria-label="Main navigation">
+  <header id="ll-bar">
+  <a class="skip" href="#ll-content">Skip to content</a>
+  <div class="inner">
+    <a class="wordmark" href="/" aria-label="Light Labs home"><b aria-hidden="true">L.</b><span>LIGHT<i>LABS</i></span></a>
+    <button type="button" aria-controls="ll-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="ll-links" aria-label="Main navigation">
       <a href="/">Home</a>
-      <a href="/go.html">Go Portfolio</a>
-      <a href="/chess.html">Python Chess</a>
-      <a href="/qr.html" aria-current="page">QR Generator</a>
-      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <details>
+        <summary>Go portfolio</summary>
+        <div>
+          <a href="/go.html">Go portfolio overview</a>
+          <a href="/sorting.html">Sorting visualizer</a>
+          <a href="/health.html">CDN health monitor</a>
+          <a href="/cache.html">CDN cache simulator</a>
+        </div>
+      </details>
+      <details>
+        <summary>Infrastructure</summary>
+        <div>
+          <a href="/balancer.html">Load balancer</a>
+          <a href="/inventory.html">Ansible inventory</a>
+        </div>
+      </details>
+      <details class="selected">
+        <summary>Generators</summary>
+        <div>
+          <a href="/qr.html" aria-current="page">QR code</a>
+          <a href="/koch.html">Koch snowflake</a>
+        </div>
+      </details>
+      <a href="/chess.html">Python chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub <span class="out" aria-hidden="true"></span></a>
     </nav>
-  </header>
-  <main class="main">
+  </div>
+</header>
+  <main class="main" id="ll-content" tabindex="-1">
     <section class="hero">
       <p class="breadcrumb"><a href="/">Light Labs</a> / TypeScript Engineering</p>
       <h1>QR Code <em>Generator.</em></h1>
@@ -112,7 +136,7 @@
       <a class="source-link" href="https://github.com/patrick8bits/stuffAndThings/tree/main/qr-widget" target="_blank" rel="noopener noreferrer">Explore the source code ↗</a>
     </section>
   </main>
-  <footer><span>© 2026 Light Labs</span><span>Built with curiosity and code.</span></footer>
+  <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="/">All projects</a></footer>
   <noscript><p class="noscript">JavaScript is required to generate QR codes locally.</p></noscript>
 </body>
 </html>

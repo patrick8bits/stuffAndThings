@@ -6,12 +6,47 @@
 <title>Koch Snowflake | Light Labs</title>
 <link rel="stylesheet" href="/koch/style.css">
 <script defer src="/koch/app.js"></script>
+  <link rel="stylesheet" href="/site-nav/bar.css">
+  <script defer src="/site-nav/bar.js"></script>
 </head>
 <body>
-<header><div><a class="brand" href="/">L<span>.</span> &nbsp; LIGHT<span>LABS</span></a>
-<nav><a href="/">All projects</a><button id="source">&lt;/&gt; View source</button></nav></div></header>
-<main>
-<small>MATHEMATICS &nbsp; / &nbsp; PYTHON</small>
+<header id="ll-bar">
+  <a class="skip" href="#ll-content">Skip to content</a>
+  <div class="inner">
+    <a class="wordmark" href="/" aria-label="Light Labs home"><b aria-hidden="true">L.</b><span>LIGHT<i>LABS</i></span></a>
+    <button type="button" aria-controls="ll-links" aria-expanded="false" hidden>Menu</button>
+    <nav id="ll-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details>
+        <summary>Go portfolio</summary>
+        <div>
+          <a href="/go.html">Go portfolio overview</a>
+          <a href="/sorting.html">Sorting visualizer</a>
+          <a href="/health.html">CDN health monitor</a>
+          <a href="/cache.html">CDN cache simulator</a>
+        </div>
+      </details>
+      <details>
+        <summary>Infrastructure</summary>
+        <div>
+          <a href="/balancer.html">Load balancer</a>
+          <a href="/inventory.html">Ansible inventory</a>
+        </div>
+      </details>
+      <details class="selected">
+        <summary>Generators</summary>
+        <div>
+          <a href="/qr.html">QR code</a>
+          <a href="/koch.html" aria-current="page">Koch snowflake</a>
+        </div>
+      </details>
+      <a href="/chess.html">Python chess</a>
+      <a href="https://github.com/patrick8bits/stuffAndThings" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">GitHub <span class="out" aria-hidden="true"></span></a>
+    </nav>
+  </div>
+</header>
+<main id="ll-content" tabindex="-1">
+<div id="ll-koch-tools"><small>MATHEMATICS &nbsp; / &nbsp; PYTHON</small><button id="source">&lt;/&gt; View source</button></div>
 <h1>Koch <span>Snowflake</span></h1>
 <p>Start with a triangle. Replace part of each edge with a peak, then repeat.</p>
 <div class="layout">
@@ -40,6 +75,7 @@
 <p>At 3.00, each outer piece takes one third of the edge. An equilateral peak replaces the middle third. Lower the divisor toward 2.01 and the outer pieces grow, leaving less room for the peak. Try 2.50 to see peaks half as long as the outer pieces.</p>
 <p>Each iteration quadruples the segment count. Perimeter is shown relative to the starting triangle. Python computes the vertices in advance. Your browser draws and exports them locally. At high detail, adjacent points can fall within the same pixel.</p></details>
 </main>
+  <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="/">All projects</a></footer>
 <dialog><div class="row"><h2>Source code</h2><button id="close">Close ×</button></div>
 <button id="py">Python generator</button> <button id="js">JavaScript renderer</button><pre></pre></dialog>
 </body></html>
