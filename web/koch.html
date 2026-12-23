@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koch Snowflake | Light Labs</title>
+<link rel="stylesheet" href="/koch/style.css">
+<script defer src="/koch/app.js"></script>
+</head>
+<body>
+<header><div><a class="brand" href="/">L<span>.</span> &nbsp; LIGHT<span>LABS</span></a>
+<nav><a href="/">All projects</a><button id="source">&lt;/&gt; View source</button></nav></div></header>
+<main>
+<small>MATHEMATICS &nbsp; / &nbsp; PYTHON</small>
+<h1>Koch <span>Snowflake</span></h1>
+<p>Start with a triangle. Replace part of each edge with a peak, then repeat.</p>
+<div class="layout">
+<section>
+<div class="row"><h2>Geometry</h2><button id="reset">Reset</button></div>
+<div class="row field"><label for="number">Scale divisor</label> <input id="number" aria-label="Exact scale divisor" type="number" step=".01" min="2.01" max="3" value="3.00"></div>
+<input id="scale" aria-label="Scale divisor slider" type="range" min="201" max="300" value="300">
+<div class="row ticks"><span>2.01</span><span>3.00 · Classic</span></div>
+<label for="level">Iterations <output id="count">4</output></label>
+<input id="level" type="range" min="0" max="6" value="4">
+<div class="row ticks"><span>0 · Triangle</span><span>6</span></div>
+<div class="colors"><label>Outline<input type="color" id="ink" value="#86efda"></label>
+<label>Background<input type="color" id="paper" value="#09182b"></label></div>
+<label for="width">Line width <output id="weight">1.5</output></label>
+<input id="width" type="range" min=".5" max="5" step=".5" value="1.5">
+<button class="primary" id="play" disabled>▷ Play construction</button>
+<div class="downloads"><button id="png" disabled>↓ PNG</button><button id="svg" disabled>↓ SVG</button></div>
+</section>
+<article>
+<div id="stage"><canvas width="2048" height="2048" aria-label="Snowflake preview"></canvas>
+<div id="status" role="status">Loading curves…</div></div>
+<footer><div>DIVISOR<strong id="ratio">—</strong></div><div>SEGMENTS<strong id="segments">—</strong></div><div>PERIMETER<strong id="length">—</strong></div></footer>
+</article>
+</div>
+<details open><summary>How the scale changes the snowflake</summary>
+<p>At 3.00, each outer piece takes one third of the edge. An equilateral peak replaces the middle third. Lower the divisor toward 2.01 and the outer pieces grow, leaving less room for the peak. Try 2.50 to see peaks half as long as the outer pieces.</p>
+<p>Each iteration quadruples the segment count. Perimeter is shown relative to the starting triangle. Python computes the vertices in advance. Your browser draws and exports them locally. At high detail, adjacent points can fall within the same pixel.</p></details>
+</main>
+<dialog><div class="row"><h2>Source code</h2><button id="close">Close ×</button></div>
+<button id="py">Python generator</button> <button id="js">JavaScript renderer</button><pre></pre></dialog>
+</body></html>
