@@ -56,3 +56,22 @@ main{padding-top:20px}
 header>div{height:62px}
 section,details{padding:18px}
 }
+
+/* Keep the interactive canvas square inside a responsive preview panel. */
+#shape{margin-top:8px;width:100%;padding:12px 8px;border-radius:9px;border:1px solid #36506d;background:#192e46;color:#e0eefc;font:600 14px system-ui}
+.zoom-tools{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 8px}
+.zoom-tools button{min-width:44px;min-height:44px;font-size:16px}
+.zoom-tools button:disabled{cursor:default}
+#zoom{min-width:6ch;text-align:center}
+#stage{container-type:size;overflow:hidden;background:#09182b;min-height:300px}
+#stage canvas{width:min(100cqw,100cqh);height:min(100cqw,100cqh);touch-action:none;cursor:zoom-in}
+#stage canvas.magnified{cursor:grab}
+#stage canvas.dragging{cursor:grabbing}
+#stage canvas:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#tips{font-size:13px;text-align:center;padding:12px;margin:0}
+#status{pointer-events:none}
+@media(max-width:760px){
+  #stage{flex:none;min-height:0;height:min(90vw,48vh)}
+  .zoom-tools{padding:8px}
+  #tips{font-size:12px;padding:8px}
+}

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Koch Snowflake | Light Labs</title>
-<link rel="stylesheet" href="/koch/style.css">
-<script defer src="/koch/app.js"></script>
+<link rel="stylesheet" href="/koch/style.css?v=2">
+<script defer src="/koch/app.js?v=2"></script>
   <link rel="stylesheet" href="/site-nav/bar.css">
   <script defer src="/site-nav/bar.js"></script>
 </head>
@@ -48,16 +48,26 @@
 <main id="ll-content" tabindex="-1">
 <div id="ll-koch-tools"><small>MATHEMATICS &nbsp; / &nbsp; PYTHON</small><button id="source">&lt;/&gt; View source</button></div>
 <h1>Koch <span>Snowflake</span></h1>
-<p>Start with a triangle. Replace part of each edge with a peak, then repeat.</p>
+<p>Choose a starting shape, build its edges one peak at a time, then zoom in to explore.</p>
 <div class="layout">
 <section>
 <div class="row"><h2>Geometry</h2><button id="reset">Reset</button></div>
+<label for="shape">Starting shape</label>
+<select id="shape">
+  <option value="triangle">Triangle · classic snowflake</option>
+  <option value="square">Square</option>
+  <option value="pentagon">Pentagon</option>
+  <option value="hexagon">Hexagon</option>
+  <option value="octagon">Octagon</option>
+  <option value="star">Five-point star</option>
+  <option value="curve">Open Koch curve</option>
+</select>
 <div class="row field"><label for="number">Scale divisor</label> <input id="number" aria-label="Exact scale divisor" type="number" step=".01" min="2.01" max="3" value="3.00"></div>
 <input id="scale" aria-label="Scale divisor slider" type="range" min="201" max="300" value="300">
 <div class="row ticks"><span>2.01</span><span>3.00 · Classic</span></div>
 <label for="level">Iterations <output id="count">4</output></label>
 <input id="level" type="range" min="0" max="6" value="4">
-<div class="row ticks"><span>0 · Triangle</span><span>6</span></div>
+<div class="row ticks"><span>0 · Start</span><span>6</span></div>
 <div class="colors"><label>Outline<input type="color" id="ink" value="#86efda"></label>
 <label>Background<input type="color" id="paper" value="#09182b"></label></div>
 <label for="width">Line width <output id="weight">1.5</output></label>
@@ -66,14 +76,21 @@
 <div class="downloads"><button id="png" disabled>↓ PNG</button><button id="svg" disabled>↓ SVG</button></div>
 </section>
 <article>
-<div id="stage"><canvas width="2048" height="2048" aria-label="Snowflake preview"></canvas>
+<div class="zoom-tools" role="group" aria-label="Preview controls">
+<button id="minus" aria-label="Zoom out">−</button>
+<output id="zoom" aria-label="Zoom level">100%</output>
+<button id="plus" aria-label="Zoom in">+</button>
+<button id="fit">Fit</button>
+</div>
+<div id="stage"><canvas width="2048" height="2048" tabindex="0" aria-label="Koch fractal preview" aria-describedby="tips"></canvas>
 <div id="status" role="status">Loading curves…</div></div>
-<footer><div>DIVISOR<strong id="ratio">—</strong></div><div>SEGMENTS<strong id="segments">—</strong></div><div>PERIMETER<strong id="length">—</strong></div></footer>
+<p id="tips">Scroll or pinch to zoom. Drag to pan. Downloads capture this view.</p>
+<footer><div>DIVISOR<strong id="ratio">—</strong></div><div>SEGMENTS<strong id="segments">—</strong></div><div><span id="metric">PERIMETER</span><strong id="length">—</strong></div></footer>
 </article>
 </div>
 <details open><summary>How the scale changes the snowflake</summary>
 <p>At 3.00, each outer piece takes one third of the edge. An equilateral peak replaces the middle third. Lower the divisor toward 2.01 and the outer pieces grow, leaving less room for the peak. Try 2.50 to see peaks half as long as the outer pieces.</p>
-<p>Each iteration quadruples the segment count. Perimeter is shown relative to the starting triangle. Python computes the vertices in advance. Your browser draws and exports them locally. At high detail, adjacent points can fall within the same pixel.</p></details>
+<p>Each iteration quadruples the segment count. Length is shown relative to the starting shape. The open curve uses a single edge. Python computes the vertices in advance. Your browser draws and exports them locally. Zoom enlarges the current iteration. Increase iterations to add finer peaks. With the preview focused, use + or − to zoom, arrow keys to pan and 0 to fit.</p></details>
 </main>
   <footer id="ll-foot"><span>© 2026 Light Labs</span><a href="/">All projects</a></footer>
 <dialog><div class="row"><h2>Source code</h2><button id="close">Close ×</button></div>
